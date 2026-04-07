@@ -1,0 +1,18 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model Score {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  pseudo    String
+  matiere   String
+  points    Int
+  total     Int
+  password  String
+  createdAt DateTime @default(now())
+}
